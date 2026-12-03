@@ -11,9 +11,11 @@ function sessionId() {
   return id
 }
 
-// The optional restaurant tag from links like /?r=topline. Kept for the whole visit.
+// The optional restaurant tag from links like /r/topline or /?r=topline. Kept for the whole visit.
+// Also accepts the short form /r/topline, which is what goes in outreach messages.
 export function getRef() {
-  const fromUrl = new URLSearchParams(window.location.search).get('r')
+  const m = window.location.pathname.match(/^\/r\/([^/?#]+)/)
+  const fromUrl = (m && decodeURIComponent(m[1])) || new URLSearchParams(window.location.search).get('r')
   if (fromUrl) {
     const clean = fromUrl.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40)
     sessionStorage.setItem('cs_ref', clean)

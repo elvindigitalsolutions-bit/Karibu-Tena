@@ -253,8 +253,8 @@ export default function Check() {
 
       {step === 'join' && status !== 'done' && (
         <form onSubmit={submit} noValidate>
-          <p className="eyebrow">Founding partners · 10 spots</p>
-          <h1 className="q-title">One month free for {a.restaurant}</h1>
+          <p className="eyebrow">Founding partners · first wave of 10</p>
+          <h1 className="q-title">{config.freeMonths} months free for {a.restaurant}</h1>
           <p className="muted">Leave your details and Elvin will contact you within 48 hours to set up a time.</p>
           <div className="field"><label htmlFor="n">Your name</label><input id="n" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} autoComplete="name" /></div>
           <div className="field"><label htmlFor="p">WhatsApp number</label><input id="p" type="tel" inputMode="tel" required value={form.phone} placeholder="07XX XXX XXX" onChange={(e) => setForm({ ...form, phone: e.target.value })} autoComplete="tel" /></div>

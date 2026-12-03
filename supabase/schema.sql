@@ -77,3 +77,19 @@ create policy "admin manages outreach" on public.outreach
 create index if not exists events_ref_idx on public.events (ref);
 create index if not exists events_event_idx on public.events (event);
 create index if not exists events_created_idx on public.events (created_at desc);
+
+-- 4. Outreach pipeline fields (safe to re-run). Added Dec 2026 for the 300-restaurant list.
+--    biz_phone = the number on Google Maps (usually front desk);
+--    dm_* = the real decision maker (owner or manager) once you find them.
+alter table public.outreach add column if not exists area text;
+alter table public.outreach add column if not exists biz_phone text;
+alter table public.outreach add column if not exists maps_url text;
+alter table public.outreach add column if not exists rating numeric;
+alter table public.outreach add column if not exists reviews integer;
+alter table public.outreach add column if not exists source text;
+alter table public.outreach add column if not exists decision_maker text;
+alter table public.outreach add column if not exists dm_role text;
+alter table public.outreach add column if not exists dm_phone text;
+alter table public.outreach add column if not exists stage text not null default 'To contact';
+alter table public.outreach add column if not exists last_contact timestamptz;
+create index if not exists outreach_stage_idx on public.outreach (stage);
