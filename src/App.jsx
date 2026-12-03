@@ -41,7 +41,7 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="wrap">
-        Built in Nairobi by <a href="https://www.elvinsaruni.com" target="_blank" rel="noreferrer">Elvin Saruni</a>.
+        Built in Nairobi by <a href="https://www.elvinsaruni.com" target="_blank" rel="noreferrer">Elvin Saruni</a> and Visualette Solutions.
         All numbers on this site are examples, not real restaurant data.
       </div>
     </footer>
@@ -49,7 +49,9 @@ function Footer() {
 }
 
 export default function App() {
-  const path = usePath()
+  const rawPath = usePath()
+  // Personal outreach links look like /r/<restaurant>. They show the home page.
+  const path = rawPath.startsWith('/r/') ? '/' : rawPath
 
   useEffect(() => {
     getRef() // store ?r= tag if present

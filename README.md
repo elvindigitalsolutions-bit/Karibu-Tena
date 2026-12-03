@@ -11,7 +11,7 @@ Pages: `/` pitch · `/demo` clickable screens · `/check` smart form + report + 
 1. **Supabase**: create a free project. SQL Editor > paste `supabase/schema.sql` > Run.
    Authentication > Providers > enable **Google** (needs a Google Cloud OAuth client; add
    `https://YOUR-SITE.vercel.app/admin` under Supabase Auth > URL configuration > Redirect URLs).
-2. **Web3Forms**: get a free access key at web3forms.com using saruni@gmail.com. Finished forms are emailed there.
+2. **Web3Forms**: get a free access key at web3forms.com using sarunielvin@gmail.com. Finished forms are emailed there.
 3. **Vercel**: import this GitHub repo. Framework: Vite. Add the environment variables from `.env.example`.
 4. Open `/admin`, sign in with saruni@gmail.com. From then on your own visits on that browser aren't counted.
 
@@ -30,3 +30,9 @@ npm install
 cp .env.example .env   # fill in values
 npm run dev
 ```
+
+## Outreach links and the explainer (Dec 2026)
+- Every restaurant gets a personal link: `https://<your-site>/r/<restaurant-tag>`. Opening it shows the normal home page, but every view, video play (10/25/50/75/95/100%), leak-check step and waitlist sign-up is tagged to that restaurant.
+- `/admin` (only saruni@gmail.com): import your Google Maps list as CSV, track each restaurant's stage, note the real decision maker, and copy or open ready WhatsApp messages (forward request, owner message, three follow-ups). "Hot" rows watched at least half the video or reached the report but haven't joined. Call those first.
+- After pulling this update, run `supabase/schema.sql` again once. It adds the new outreach columns and is safe to re-run.
+- Where a finished leak check lands: the `leads` table (Waitlist in /admin), an email copy to sarunielvin@gmail.com via Web3Forms, and an optional WhatsApp tap to your number.

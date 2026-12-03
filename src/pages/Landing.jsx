@@ -1,6 +1,8 @@
 import React from 'react'
 import Link from '../components/Link'
 import GuestPhone from '../components/GuestPhone'
+import ExplainerVideo from '../components/ExplainerVideo'
+import { config } from '../lib/config'
 import { track } from '../lib/track'
 
 const pains = [
@@ -45,14 +47,16 @@ export default function Landing() {
             <Link to="/check" className="btn accent" onClick={() => track('cta_click', { where: 'hero' })}>
               Take the free 2-minute leak check
             </Link>
-            <Link to="/demo" className="link-btn">or see the live demo</Link>
+            <a href="#explainer" className="link-btn" onClick={() => track('cta_click', { where: 'hero-video' })}>or watch the video</a>
           </div>
           <p className="small muted" style={{ marginTop: '1rem' }}>
-            10 founding-partner spots in Nairobi. One month free, no contract.
+            Free pilot: {config.freeMonths} months free for founding restaurants in Nairobi. No contract.
           </p>
         </div>
         <GuestPhone compact />
       </section>
+
+      <ExplainerVideo />
 
       <section className="section alt">
         <div className="wrap">
@@ -103,11 +107,11 @@ export default function Landing() {
           <div className="offer">
             <div>
               <p className="eyebrow">Founding partners</p>
-              <h2>One month free for the first 10 restaurants</h2>
+              <h2>{config.freeMonths} months free for founding restaurants</h2>
               <ul className="ticks">
-                <li>Setup done for you: menu, QR cards, staff training</li>
+                <li>First wave of 10, set up personally: menu, QR cards, staff training</li>
                 <li>Your data stays yours. Download it any time</li>
-                <li>Weekly check-in with the founder</li>
+                <li>All we ask: honest feedback, so we build it around you</li>
                 <li>No contract. Stop whenever you want</li>
               </ul>
             </div>
