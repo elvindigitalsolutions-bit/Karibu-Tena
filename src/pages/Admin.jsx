@@ -96,7 +96,7 @@ export default function Admin() {
   }, [])
 
   const email = session?.user?.email?.toLowerCase()
-  const isAdmin = email === config.adminEmail
+  const isAdmin = Boolean(email) && config.adminEmails.includes(email)
   useEffect(() => { if (isAdmin) markAdminBrowser() }, [isAdmin])
 
   return (
