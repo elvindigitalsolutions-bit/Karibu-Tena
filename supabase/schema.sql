@@ -1,7 +1,7 @@
--- Run once in Supabase: SQL Editor > New query > paste > Run.
--- Visitors can only ADD rows. Only saruni@gmail.com (signed in with Google) can READ them.
+-- Karibu Tena database setup. Safe to re-run.
+-- Visitors can only ADD rows. Only the two admin Google accounts can READ them.
 
--- 1. Every click and step on the demo site
+-- 1. Every click and step on the site
 create table if not exists public.events (
   id bigint generated always as identity primary key,
   created_at timestamptz not null default now(),
@@ -29,7 +29,7 @@ create table if not exists public.leads (
   estimate jsonb not null default '{}'::jsonb check (pg_column_size(estimate) < 4000)
 );
 
--- 3. Your outreach list: one row per restaurant you message
+-- 3. Your outreach list: one row per restaurant
 create table if not exists public.outreach (
   id bigint generated always as identity primary key,
   created_at timestamptz not null default now(),
@@ -41,14 +41,27 @@ create table if not exists public.outreach (
   notes text
 );
 
+-- 4. Outreach pipeline fields
+alter table public.outreach add column if not exists area text;
+alter table public.outreach add column if not exists biz_phone text;
+alter table public.outreach add column if not exists maps_url text;
+alter table public.outreach add column if not exists rating numeric;
+alter table public.outreach add column if not exists reviews integer;
+alter table public.outreach add column if not exists source text;
+alter table public.outreach add column if not exists decision_maker text;
+alter table public.outreach add column if not exists dm_role text;
+alter table public.outreach add column if not exists dm_phone text;
+alter table public.outreach add column if not exists stage text not null default 'To contact';
+alter table public.outreach add column if not exists last_contact timestamptz;
+
 alter table public.events enable row level security;
 alter table public.leads enable row level security;
 alter table public.outreach enable row level security;
 
--- Who counts as admin
+-- Who counts as admin: your two Google accounts
 create or replace function public.is_admin() returns boolean
 language sql stable as $$
-  select coalesce(lower(auth.jwt() ->> 'email') = 'saruni@gmail.com', false)
+  select coalesce(lower(auth.jwt() ->> 'email') in ('sarunielvin@gmail.com', 'elvindigitalsolutions@gmail.com'), false)
 $$;
 
 -- Anyone may add events and leads (that's how the funnel is recorded)
@@ -60,7 +73,7 @@ drop policy if exists "anyone can add leads" on public.leads;
 create policy "anyone can add leads" on public.leads
   for insert to anon, authenticated with check (true);
 
--- Only the admin can read them
+-- Only the admins can read them
 drop policy if exists "admin reads events" on public.events;
 create policy "admin reads events" on public.events
   for select to authenticated using (public.is_admin());
@@ -77,19 +90,4 @@ create policy "admin manages outreach" on public.outreach
 create index if not exists events_ref_idx on public.events (ref);
 create index if not exists events_event_idx on public.events (event);
 create index if not exists events_created_idx on public.events (created_at desc);
-
--- 4. Outreach pipeline fields (safe to re-run). Added Dec 2026 for the 300-restaurant list.
---    biz_phone = the number on Google Maps (usually front desk);
---    dm_* = the real decision maker (owner or manager) once you find them.
-alter table public.outreach add column if not exists area text;
-alter table public.outreach add column if not exists biz_phone text;
-alter table public.outreach add column if not exists maps_url text;
-alter table public.outreach add column if not exists rating numeric;
-alter table public.outreach add column if not exists reviews integer;
-alter table public.outreach add column if not exists source text;
-alter table public.outreach add column if not exists decision_maker text;
-alter table public.outreach add column if not exists dm_role text;
-alter table public.outreach add column if not exists dm_phone text;
-alter table public.outreach add column if not exists stage text not null default 'To contact';
-alter table public.outreach add column if not exists last_contact timestamptz;
 create index if not exists outreach_stage_idx on public.outreach (stage);
