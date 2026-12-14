@@ -48,9 +48,15 @@ export default function ExplainerVideo() {
             onEnded={() => { if (!sent.current.has(100)) { sent.current.add(100); track('video_progress', { pct: 100 }) } }}
           >
             <source src={config.explainerUrl} type="video/mp4" />
+            <track kind="captions" src="/captions/explainer.en.vtt" srcLang="en" label="English" />
             Your browser can't play this video. <a href={config.explainerUrl}>Download it instead.</a>
           </video>
         </div>
+        <p className="small muted">
+          <a href="/captions/explainer-transcript.txt" target="_blank" rel="noreferrer">Read the full transcript</a>
+          {' '}·{' '}
+          <a href="/captions/explainer.en.vtt" target="_blank" rel="noreferrer">Captions file (WebVTT)</a>
+        </p>
         <p className="credits small">
           Made by <a href="https://www.elvinsaruni.com" target="_blank" rel="noreferrer">Elvin Saruni</a>, marketer,
           and <b>Visualette Solutions</b>, a team of 5 developers and 3 marketers.
