@@ -35,7 +35,7 @@ export default function ExplainerVideo() {
         <h2 id="explainer-title">The whole system in one video</h2>
         <p className="muted" style={{ maxWidth: 640 }}>
           What your customers see, what your waiters do, what you see as the owner, and how one visit
-          turns into a regular. Sound on, about 9 minutes. Captions are built in.
+          turns into a regular. Sound on, about 10 minutes. Captions are built in. In a hurry? <a href="/watch">Watch the 90-second version</a>.
         </p>
         <div className="video-frame">
           <video
@@ -58,8 +58,9 @@ export default function ExplainerVideo() {
           <a href="/captions/explainer.en.vtt" target="_blank" rel="noreferrer">Captions file (WebVTT)</a>
         </p>
         <p className="credits small">
-          Made by <a href="https://www.elvinsaruni.com" target="_blank" rel="noreferrer">Elvin Saruni</a>, marketer,
-          and <b>Visualette Solutions</b>, a team of 5 developers and 3 marketers.
+          Made by <a href="https://www.elvinsaruni.com" target="_blank" rel="noreferrer">Elvin Saruni</a> (Elvin Digital Solutions)
+          with <b>Visualette Solutions Ltd</b>, a registered Nairobi technology company. Engineering and security led by
+          Elvis Sautet Meritei, CTO at <a href="https://enatontech.com" target="_blank" rel="noreferrer">Enaton Tech</a>.
         </p>
       </div>
     </section>
