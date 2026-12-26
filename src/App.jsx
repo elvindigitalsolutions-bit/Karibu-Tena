@@ -6,6 +6,7 @@ import { config } from './lib/config'
 import Landing from './pages/Landing'
 import Demo from './pages/Demo'
 import Check from './pages/Check'
+import Watch from './pages/Watch'
 import Admin from './pages/Admin'
 
 // Page titles for SEO and the browser tab
@@ -13,6 +14,7 @@ const titles = {
   '/': 'Bring your regulars back | Restaurant growth demo',
   '/demo': 'Live demo: guest app and owner dashboard',
   '/check': 'Free 2-minute restaurant leak check',
+  '/watch': 'Karibu Tena in 90 seconds',
   '/admin': 'Admin',
 }
 
@@ -64,6 +66,7 @@ export default function App() {
   let page = <Landing />
   if (path === '/demo') page = <Demo />
   if (path === '/check') page = <Check />
+  if (path === '/watch') page = <Watch />
 
   return (
     <>

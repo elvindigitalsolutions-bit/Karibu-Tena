@@ -10,13 +10,15 @@ const slug = (s) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-'
 const pct = (a, b) => (b ? Math.round((a / b) * 100) + '%' : '-')
 const fmt = (d) => (d ? new Date(d).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '-')
 const linkFor = (tag) => `${window.location.origin}/r/${tag}`
+// 90-second video page for cold emails and first messages; the full video is one tap away on it.
+const shortFor = (tag) => `${window.location.origin}/watch?r=${tag}`
 const first = (name) => (name || '').trim().split(/\s+/)[0] || ''
 
 export const STAGES = ['To contact', 'Front desk reached', 'Got decision maker', 'Sent', 'Replied', 'Meeting booked', 'Joined', 'Not now']
 
 // Message templates. Short, personal, no hard sell. Send one at a time, never as a blast.
 export function templates(r) {
-  const link = linkFor(r.tag)
+  const link = shortFor(r.tag)
   const who = first(r.decision_maker)
   return [
     {
@@ -24,16 +26,16 @@ export function templates(r) {
       label: '1. To the business number (asks them to forward)',
       text: `Hello ${r.restaurant} team. Kindly forward this to the owner or manager.\n\n` +
         `Hi, I'm Elvin Saruni, a marketer here in Nairobi. We've built Karibu Tena: one QR code on your tables that lets guests order, collect points and come back, and shows you who your regulars are and why sales go up or down.\n\n` +
-        `Here's a short video for ${r.restaurant}:\n${link}\n\n` +
-        `The first restaurants get it free for 4 months. Asante!`,
+        `Here's a 90-second video for ${r.restaurant} (the full version is on the same page):\n${link}\n\n` +
+        `The first 10 restaurants get every feature free for ${config.freeMonths} months. Asante!`,
     },
     {
       key: 'owner',
       label: '2. To the owner or manager directly',
       text: `Hi ${who || 'there'}, this is Elvin Saruni. Your team at ${r.restaurant} shared your contact.\n\n` +
         `I help Nairobi restaurants bring one-time guests back, using one QR code on the table. No app, no machines.\n\n` +
-        `I made a short video showing exactly how it works:\n${link}\n\n` +
-        `We're taking our first restaurants free for 4 months, in return for honest feedback. Could I show you on your phone in 10 minutes this week?`,
+        `I made a 90-second video showing exactly how it works:\n${link}\n\n` +
+        `We're taking our first 10 restaurants free for ${config.freeMonths} months, every feature, in return for honest feedback. Could I show you on your phone in 10 minutes this week?`,
     },
     {
       key: 'f1',
@@ -49,6 +51,17 @@ export function templates(r) {
       key: 'f3',
       label: '5. Last message (closes the loop)',
       text: `Hi ${who || 'there'}, I won't keep messaging. If bringing regulars back ever becomes a priority for ${r.restaurant}, the free pilot spots go to the waitlist first:\n${link}\nAll the best with the business!`,
+    },
+    {
+      key: 'email',
+      label: '6. Cold email (paste into Gmail; add the video picture from /email/karibu-tena-video.jpg and link it)',
+      text: `Subject: ${r.restaurant}: the regulars who stopped coming\n\n` +
+        `Hi ${who || 'there'},\n\n` +
+        `That customer who used to come every Friday and then just stopped? Most owners never find out who, or why.\n\n` +
+        `I'm Elvin Saruni from Elvin Digital Solutions in Nairobi. We built Karibu Tena: one QR code on your tables that remembers your guests and invites the quiet ones back, with offers you approve. You own your customer list; only you can download it.\n\n` +
+        `Here's a 90-second video for ${r.restaurant}:\n${link}\n(The full 10-minute video is on the same page.)\n\n` +
+        `The first 10 Nairobi restaurants get every feature free for ${config.freeMonths} months, no card, no contract. Could I show you on your phone in 10 minutes this week?\n\n` +
+        `Elvin Saruni\nElvin Digital Solutions · elvinsaruni.com`,
     },
   ]
 }

@@ -11,9 +11,15 @@ export const config = {
   adminEmails: ['sarunielvin@gmail.com', 'elvindigitalsolutions@gmail.com'],
   brand: import.meta.env.VITE_BRAND_NAME || 'Karibu Tena',
   // Explainer video (web copy, 720p) and its cover image.
-  explainerUrl: import.meta.env.VITE_EXPLAINER_URL || 'https://d2ol7oe51mr4n9.cloudfront.net/user_3LdCVMnodvOLA5MdfFcGtblI877/a11735bc-10ee-4f18-9e1c-0d0cc67b60cc.mp4',
-  explainerPoster: import.meta.env.VITE_EXPLAINER_POSTER || 'https://d2ol7oe51mr4n9.cloudfront.net/user_3LdCVMnodvOLA5MdfFcGtblI877/b7be3b2b-b7eb-4167-8378-1f9e6d41c746.jpg',
-  freeMonths: Number(import.meta.env.VITE_FREE_MONTHS || 4),
+  // Version 2 (Dec 2026) is served from this site. The old VITE_EXPLAINER_URL variable is ignored on purpose,
+  // so an old value left in Vercel can't bring back the old video.
+  explainerUrl: '/videos/karibu-tena-explainer.mp4',
+  explainerPoster: '/videos/karibu-tena-explainer-poster.jpg',
+  // Short cut for cold emails and messages: /watch
+  shortUrl: '/videos/karibu-tena-short.mp4',
+  shortPoster: '/videos/karibu-tena-short-poster.jpg',
+  // The first 10 restaurants get every premium feature free for 6 months.
+  freeMonths: 6,
 }
 
 export const hasSupabase = Boolean(config.supabaseUrl && config.supabaseAnonKey)
